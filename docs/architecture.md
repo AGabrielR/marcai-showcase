@@ -33,7 +33,7 @@ sequenceDiagram
     participant L as Laravel
     participant D as MySQL
     B->>C: https://business.example/painel/servicos/12
-    C->>L: GET /tls-check?domain=business.example
+    C->>L: is business.example an active business?
     L-->>C: 200 only for a registered, active business
     C->>L: forwards the request
     Note over L: ResolveTenant runs first<br/>sets the current tenant from the host

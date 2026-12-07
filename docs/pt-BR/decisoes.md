@@ -42,9 +42,9 @@ Quase todas essas regras existem porque algo deu errado uma vez. Cada item diz q
 
 ## Segurança e privacidade
 
-**15. O limite de tentativas de login é por login e IP.** Cinco senhas erradas bloqueiam esse par, mesmo que a senha certa venha depois, e o bloqueio dobra até uma hora. É por par de propósito: quem tenta a senha de um dono de outro lugar não tranca o dono do lado de fora.
+**15. O limite de tentativas de login é por login e IP.** Uma sequência de senhas erradas bloqueia esse par por um tempo, mesmo que a senha certa venha depois. É por par de propósito: quem tenta a senha de um dono de outro lugar não tranca o dono do lado de fora.
 
-**16. Os limites de uso têm nome e valem por negócio.** A operadora de celular põe muita gente atrás do mesmo IP, então um limite numérico compartilhado fazia clientes sem relação se bloquearem. Um teste falha se alguma rota voltar a um limite numérico sem nome. Os formulários de agendamento também têm um campo escondido de armadilha para robô.
+**16. Os limites de uso têm nome e valem por negócio.** A operadora de celular põe muita gente atrás do mesmo IP, então um limite numérico compartilhado fazia clientes sem relação se bloquearem. Um teste falha se alguma rota voltar a um limite numérico sem nome.
 
 **17. Logo sem upload de SVG.** O logo é servido do mesmo domínio do painel, então um SVG com script seria XSS entre visitante e dono.
 
@@ -66,7 +66,7 @@ Quase todas essas regras existem porque algo deu errado uma vez. Cada item diz q
 
 **25. A versão do PHP é fixa.** O deploy não baixa imagens novas, então uma tag solta deixou o servidor numa versão sem uma correção de segurança. A versão exata está nos dois Dockerfiles, e correção de segurança significa trocar esse número e publicar.
 
-**26. O deploy roda numa janela noturna.** Um commit no main entra no ar entre 23h e 23h59 (horário do Amazonas), para os containers não reiniciarem enquanto os clientes agendam. Fora da janela há um botão "publicar agora" para correção urgente. Commit que falhou não é retentado até vir um novo, para não entrar num laço de rebuild.
+**26. O deploy roda numa janela noturna.** Um commit no main entra no ar num horário fixo à noite, para os containers não reiniciarem enquanto os clientes agendam. Fora da janela há um botão "publicar agora" para correção urgente. Commit que falhou não é retentado até vir um novo, para não entrar num laço de rebuild.
 
 **27. O aviso de deploy não depende do app.** Ele sai de um script no servidor, com as credenciais num arquivo que só existe lá. Se o app falhar ao subir, o alerta sai do mesmo jeito.
 

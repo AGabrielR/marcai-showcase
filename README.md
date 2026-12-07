@@ -8,7 +8,7 @@ A multi-tenant scheduling and ordering web application, designed and built solo.
 
 <p align="center"><b>English</b> · <a href="#portugues">Português</a></p>
 
-> The source code is private. This repository documents the architecture, the technical decisions and the testing approach, with screenshots of the running system.
+> The full repository is private. This one documents the architecture, the technical decisions and the testing approach, and includes **[selected source files](code/README.md)** (tenant isolation, the availability engine, the booking lock, the payment gateway and their tests), copied unedited from the private repository.
 
 ## Overview
 
@@ -54,6 +54,7 @@ Each tenant gets its own subdomain, branding, services and schedule. The public 
 
 - **[Architecture](docs/architecture.md)**: request flow with tenant isolation, the booking lock, the payment gateway flow and the deploy pipeline, as diagrams.
 - **[Technical decisions](docs/decisions.md)**: the rules that came from real bugs, and why they exist.
+- **[Selected source code](code/README.md)**: real files from the app and its test suite, with a guide to what to look at in each.
 
 ## About
 
@@ -70,7 +71,7 @@ I am Antônio Gabriel, a backend developer from Campo Grande, MS. I built Marca�
 
 **Estudo de caso técnico de um projeto pessoal.** Uma aplicação web multi-tenant de agendamentos e pedidos, pensada e construída por uma pessoa só.
 
-> O código-fonte é privado. Este repositório documenta a arquitetura, as decisões técnicas e a abordagem de testes, com prints do sistema rodando.
+> O repositório completo é privado. Este documenta a arquitetura, as decisões técnicas e a abordagem de testes, e traz **[arquivos selecionados do código](code/README.md)** (isolamento por tenant, motor de disponibilidade, trava do agendamento, gateway de pagamento e os testes deles), copiados sem edição do repositório privado.
 
 ### Visão geral
 
@@ -100,6 +101,7 @@ Cada tenant ganha o próprio subdomínio, com marca, serviços e agenda. As pág
 
 - **[Arquitetura](docs/pt-BR/arquitetura.md)**: fluxo da requisição com isolamento por tenant, a trava do agendamento, o fluxo do gateway de pagamento e o deploy, em diagramas.
 - **[Decisões técnicas](docs/pt-BR/decisoes.md)**: as regras que nasceram de defeitos reais e o motivo de cada uma.
+- **[Código selecionado](code/README.md)**: arquivos reais do app e da suíte de testes, com um guia do que olhar em cada um.
 
 ### Sobre
 
@@ -107,4 +109,4 @@ Sou o Antônio Gabriel, desenvolvedor backend de Campo Grande, MS. Construí o M
 
 [LinkedIn](https://www.linkedin.com/in/antonio-reis-agr) · [E-mail](mailto:gabrielreis130@gmail.com) · [Perfil no GitHub](https://github.com/AGabrielR)
 
-<sub>© 2026 Antônio Gabriel. Todos os direitos reservados. Este repositório contém só documentação e imagens.</sub>
+<sub>© 2026 Antônio Gabriel. Todos os direitos reservados. O código aqui é publicado só para leitura, sem licença de reuso.</sub>

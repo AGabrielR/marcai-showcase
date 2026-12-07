@@ -42,9 +42,9 @@ Most of these rules exist because something went wrong once. Each item says what
 
 ## Security and privacy
 
-**15. Login throttling is per login and IP.** Five wrong passwords block that pair, even with the right password afterwards, and the lock doubles up to an hour. It is per pair on purpose: someone guessing an owner's password from elsewhere does not lock the owner out.
+**15. Login throttling is per login and IP.** A run of wrong passwords blocks that pair for a while, even if the right password comes afterwards. It is per pair on purpose: someone guessing an owner's password from elsewhere does not lock the owner out.
 
-**16. Rate limits are named and scoped to the business.** Mobile carriers put many people behind one IP, so a shared numeric limit made unrelated customers block each other. A test fails if any route goes back to an unnamed numeric throttle. Booking forms also have a hidden trap field for bots.
+**16. Rate limits are named and scoped to the business.** Mobile carriers put many people behind one IP, so a shared numeric limit made unrelated customers block each other. A test fails if any route goes back to an unnamed numeric throttle.
 
 **17. No SVG uploads for logos.** A logo is served from the same domain as the panel, so an SVG with a script would be cross-site scripting between visitor and owner.
 
@@ -66,7 +66,7 @@ Most of these rules exist because something went wrong once. Each item says what
 
 **25. The PHP patch version is pinned.** The deploy does not pull images, so a loose tag left the server on a version that was missing a security release. The exact version is in both Dockerfiles, and a security fix means changing that number and shipping.
 
-**26. Deploys run on a nightly window.** A commit on the main branch goes live between 23:00 and 23:59 (Amazon time), so containers do not restart while customers are booking. Outside the window there is a "publish now" button for urgent fixes. A commit that failed is not retried until a new one arrives, to avoid a rebuild loop.
+**26. Deploys run on a nightly window.** A commit on the main branch goes live at a fixed time at night, so containers do not restart while customers are booking. Outside the window there is a "publish now" button for urgent fixes. A commit that failed is not retried until a new one arrives, to avoid a rebuild loop.
 
 **27. The deploy alert does not depend on the app.** It is sent from a script on the host, with its credentials in a file that exists only on the server. If the app fails to boot, the alert still goes out.
 

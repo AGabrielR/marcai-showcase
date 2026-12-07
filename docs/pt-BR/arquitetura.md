@@ -33,7 +33,7 @@ sequenceDiagram
     participant L as Laravel
     participant D as MySQL
     B->>C: https://negocio.exemplo/painel/servicos/12
-    C->>L: GET /tls-check?domain=negocio.exemplo
+    C->>L: negocio.exemplo é um negócio ativo?
     L-->>C: 200 só para negócio cadastrado e ativo
     C->>L: repassa a requisição
     Note over L: O ResolveTenant roda primeiro<br/>define o negócio atual pelo host
