@@ -2,51 +2,34 @@
 <h1 align="center">Marcaí</h1>
 
 <p align="center">
-<b>Scheduling and ordering platform for small businesses</b><br>
-Designed, built and operated solo, live in production since September 2026.
-</p>
-
-<p align="center">
-<a href="https://marcaionline.com.br"><img src="https://img.shields.io/badge/Live-marcaionline.com.br-0D9488?style=for-the-badge" alt="Live site"></a>
-<a href="https://agabrielr.github.io/"><img src="https://img.shields.io/badge/Portfolio-ver_online-111111?style=for-the-badge" alt="Portfolio"></a>
+<b>Technical case study of a personal project</b><br>
+A multi-tenant scheduling and ordering web application, designed and built solo.
 </p>
 
 <p align="center"><b>English</b> · <a href="#portugues">Português</a></p>
 
-> The source code is private. This repository is a case study: what the product does, how it is built and why, with screenshots of the real system.
+> The source code is private. This repository documents the architecture, the technical decisions and the testing approach, with screenshots of the running system.
 
-## Try it
+## Overview
 
-These two businesses are sample accounts running inside the live system. No sign-up needed.
+Each tenant gets its own subdomain, branding, services and schedule. The public pages work on a phone with no account and no install (PWA), and the owner runs everything from one panel with real-time alerts.
 
-- **[Book at Salão Aurora](https://salao-aurora.marcaionline.com.br/)**: a salon with professionals, services and a booking wizard.
-- **[Order at Forno & Afeto](https://forno-e-afeto.marcaionline.com.br/)**: a bakery in the products mode, with a cart and a pickup or delivery window.
-- **[The landing page](https://marcaionline.com.br)**
+- **Multi-tenancy.** Subdomain isolation, with the tenant resolved before route model binding, a global scope on every tenant-owned model and per-host sessions.
+- **Availability engine.** Several periods per day, services that span more than one slot, per-location and per-professional calendars, group classes with capacity, recurrence and blocked dates. Day grids are cached under versioned keys, and bookings take a lock and re-check inside it, so two requests can never take the same slot.
+- **Two modes.** Services with appointments, and products with orders.
+- **Real time.** Reminders over WebSockets (Laravel Reverb) and Web Push.
+- **External payment gateway.** Idempotent calls, webhooks treated as hints and verified against the API, and a log of every call and decision.
+- **Team access.** Owner, staff logins, and professionals who only see their own calendar.
+- **AI configuration assistant.** A chat that builds the tenant's configuration from a photo or PDF and imports the schedule. Nothing is saved without the owner's confirmation.
+- **Privacy.** Public pages never look customers up by phone, and personal data stays out of logs and error reports.
 
 <p>
-<img src="docs/img/public-salon.jpg" width="190" alt="Booking page of a sample salon">
-<img src="docs/img/public-bakery.jpg" width="190" alt="Order page of a sample bakery">
-<img src="docs/img/booking-time-slots.jpg" width="190" alt="Time slot step of the booking wizard">
-<img src="docs/img/landing.jpg" width="190" alt="Landing page">
+<img src="docs/img/public-salon.jpg" width="190" alt="Booking wizard, professional step">
+<img src="docs/img/booking-time-slots.jpg" width="190" alt="Booking wizard, time slot step">
 </p>
-
-## What it does
-
-Each business gets its own subdomain, brand, services and schedule. Customers book or order from their phone with no account and no app install (it is a PWA). The owner runs everything from one panel, with real-time alerts, WhatsApp messages ready to send and the numbers of the month.
-
-- **Two modes.** Services with appointments, and products with orders.
-- **Availability engine.** Several periods per day, services that span more than one slot, per-location and per-professional calendars, group classes with capacity, recurrence and blocked dates.
-- **Pix payments.** Quotes with deposits, Pix required to hold a slot, and monthly subscriptions. The money goes straight to the business's own Mercado Pago account and never passes through the platform.
-- **Real time.** Reminders before each appointment over WebSockets (Laravel Reverb) and Web Push on the phone.
-- **Team access.** Owner, staff logins and professionals who only see their own calendar.
-- **Customers and loyalty.** Customer records per business, family members on one phone number, "the usual" order in one tap, subscriptions and promotions.
-- **Reports and reviews.** Revenue, ticket, cancellations, by service and by professional, plus customer ratings.
-- **AI setup assistant.** A chat that builds the business configuration from a photo or PDF of a price list and imports the schedule. Nothing is saved without the owner's confirmation.
-- **Privacy.** Public pages never look customers up by phone, personal data stays out of logs and error reports, and there are legal pages and a hard-delete flow.
-
 <p>
 <img src="docs/img/panel-reports.jpg" width="49%" alt="Reports screen of the owner panel">
-<img src="docs/img/panel-ai-assistant.jpg" width="49%" alt="AI setup assistant">
+<img src="docs/img/panel-ai-assistant.jpg" width="49%" alt="AI configuration assistant">
 </p>
 <p>
 <img src="docs/img/panel-team.jpg" width="49%" alt="Team access screen">
@@ -65,18 +48,18 @@ Each business gets its own subdomain, brand, services and schedule. Customers bo
 
 ## Stack
 
-`Laravel 12` `PHP 8.4` `Vue 3` `Inertia.js` `Tailwind CSS 4` `Vite 7` `MySQL 8` `Valkey` `Laravel Reverb` `Docker Compose` `Caddy` `Mercado Pago` `Web Push` `Playwright` `PHPUnit`
+`Laravel 12` `PHP 8.4` `Vue 3` `Inertia.js` `Tailwind CSS 4` `Vite 7` `MySQL 8` `Valkey` `Laravel Reverb` `Docker Compose` `Caddy` `Web Push` `Playwright` `PHPUnit`
 
 ## How it is built
 
-- **[Architecture](docs/architecture.md)**: request flow with tenant isolation, the booking lock, the Pix flow and the deploy pipeline, as diagrams.
+- **[Architecture](docs/architecture.md)**: request flow with tenant isolation, the booking lock, the payment gateway flow and the deploy pipeline, as diagrams.
 - **[Technical decisions](docs/decisions.md)**: the rules that came from real bugs, and why they exist.
 
 ## About
 
-I am Antônio Gabriel, a backend developer from Campo Grande, MS. I built Marcaí alone, using Claude Code under my direction and review, with automated tests behind every change.
+I am Antônio Gabriel, a backend developer from Campo Grande, MS. I built Marcaí alone, using Claude Code test-first and under my review, with automated tests behind every change.
 
-[Portfolio](https://agabrielr.github.io/) · [LinkedIn](https://www.linkedin.com/in/antonio-reis-agr/) · [E-mail](mailto:gabrielreis130@gmail.com) · [GitHub profile](https://github.com/AGabrielR)
+[LinkedIn](https://www.linkedin.com/in/antonio-reis-agr) · [E-mail](mailto:gabrielreis130@gmail.com) · [GitHub profile](https://github.com/AGabrielR)
 
 ---
 
@@ -85,31 +68,22 @@ I am Antônio Gabriel, a backend developer from Campo Grande, MS. I built Marca�
 
 <p><a href="#english">English</a> · <b>Português</b></p>
 
-**Plataforma de agendamentos e pedidos para pequenos negócios.** Pensada, construída e operada por uma pessoa só, no ar desde setembro de 2026.
+**Estudo de caso técnico de um projeto pessoal.** Uma aplicação web multi-tenant de agendamentos e pedidos, pensada e construída por uma pessoa só.
 
-> O código-fonte é privado. Este repositório é um estudo de caso: o que o produto faz, como foi construído e por quê, com prints do sistema de verdade.
+> O código-fonte é privado. Este repositório documenta a arquitetura, as decisões técnicas e a abordagem de testes, com prints do sistema rodando.
 
-### Teste agora
+### Visão geral
 
-Os dois negócios abaixo são contas de exemplo dentro do sistema no ar. Não precisa cadastro.
+Cada tenant ganha o próprio subdomínio, com marca, serviços e agenda. As páginas públicas funcionam no celular, sem conta e sem instalação (PWA), e o dono cuida de tudo num painel só, com avisos em tempo real.
 
-- **[Agendar no Salão Aurora](https://salao-aurora.marcaionline.com.br/)**: um salão com profissionais, serviços e assistente de agendamento.
-- **[Fazer um pedido na Forno & Afeto](https://forno-e-afeto.marcaionline.com.br/)**: uma confeitaria no modo produtos, com carrinho e janela de retirada ou entrega.
-- **[A landing page](https://marcaionline.com.br)**
-
-### O que faz
-
-Cada negócio ganha o próprio endereço, com a sua marca, seus serviços e a sua agenda. O cliente agenda ou pede pelo celular, sem criar conta e sem baixar aplicativo (é um PWA). O dono cuida de tudo num painel só, com aviso em tempo real, mensagem pronta de WhatsApp e os números do mês.
-
+- **Multi-tenancy.** Isolamento por subdomínio, com o tenant resolvido antes do route model binding, um escopo global em todo model de tenant e sessão por host.
+- **Motor de disponibilidade.** Vários períodos por dia, serviços de mais de um bloco, agenda por unidade e por profissional, turmas com vagas, recorrência e bloqueios. A grade do dia fica em cache com chave versionada, e o agendamento pega uma trava e reconfere dentro dela, então duas requisições nunca pegam o mesmo horário.
 - **Dois modos.** Serviços com agendamento e produtos com pedido.
-- **Motor de disponibilidade.** Vários períodos por dia, serviços de mais de um bloco, agenda por unidade e por profissional, turmas com vagas, recorrência e bloqueios.
-- **Pagamento por Pix.** Orçamento com sinal, Pix obrigatório para segurar o horário e mensalidades. O dinheiro vai direto para a conta do Mercado Pago do próprio negócio e nunca passa pela plataforma.
-- **Tempo real.** Lembrete antes de cada atendimento por WebSocket (Laravel Reverb) e notificação no celular (Web Push).
+- **Tempo real.** Lembretes por WebSocket (Laravel Reverb) e Web Push.
+- **Gateway de pagamento externo.** Chamadas idempotentes, webhook tratado como dica e conferido na API, e registro de cada chamada e decisão.
 - **Acesso da equipe.** Dono, logins de funcionário e profissionais que só veem a própria agenda.
-- **Clientes e fidelidade.** Cadastro por negócio, família no mesmo telefone, "o de sempre" em um toque, assinaturas e promoções.
-- **Relatórios e avaliações.** Faturamento, ticket, cancelamentos, por serviço e por profissional, e a nota dos clientes.
-- **Assistente de configuração com IA.** Um chat que monta a configuração do negócio a partir da foto ou do PDF da tabela de preços e importa a agenda. Nada é salvo sem a confirmação do dono.
-- **Privacidade.** A página pública nunca busca cliente pelo telefone, dado pessoal fica fora de log e de registro de erro, e há páginas legais e exclusão definitiva.
+- **Assistente de configuração com IA.** Um chat que monta a configuração do tenant a partir de uma foto ou PDF e importa a agenda. Nada é salvo sem a confirmação do dono.
+- **Privacidade.** As páginas públicas nunca buscam cliente pelo telefone, e dado pessoal fica fora de log e de registro de erro.
 
 ### Em números
 
@@ -124,13 +98,13 @@ Cada negócio ganha o próprio endereço, com a sua marca, seus serviços e a su
 
 ### Como foi construído
 
-- **[Arquitetura](docs/pt-BR/arquitetura.md)**: fluxo da requisição com isolamento por negócio, a trava do agendamento, o fluxo do Pix e o deploy, em diagramas.
+- **[Arquitetura](docs/pt-BR/arquitetura.md)**: fluxo da requisição com isolamento por tenant, a trava do agendamento, o fluxo do gateway de pagamento e o deploy, em diagramas.
 - **[Decisões técnicas](docs/pt-BR/decisoes.md)**: as regras que nasceram de defeitos reais e o motivo de cada uma.
 
 ### Sobre
 
-Sou o Antônio Gabriel, desenvolvedor backend de Campo Grande, MS. Construí o Marcaí sozinho, usando o Claude Code sob a minha direção e revisão, com testes automatizados em cada mudança.
+Sou o Antônio Gabriel, desenvolvedor backend de Campo Grande, MS. Construí o Marcaí sozinho, usando o Claude Code com testes primeiro e sob a minha revisão, com testes automatizados em cada mudança.
 
-[Portfólio](https://agabrielr.github.io/) · [LinkedIn](https://www.linkedin.com/in/antonio-reis-agr/) · [E-mail](mailto:gabrielreis130@gmail.com) · [Perfil no GitHub](https://github.com/AGabrielR)
+[LinkedIn](https://www.linkedin.com/in/antonio-reis-agr) · [E-mail](mailto:gabrielreis130@gmail.com) · [Perfil no GitHub](https://github.com/AGabrielR)
 
 <sub>© 2026 Antônio Gabriel. Todos os direitos reservados. Este repositório contém só documentação e imagens.</sub>
